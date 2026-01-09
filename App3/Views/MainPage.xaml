@@ -1,0 +1,47 @@
+<Page
+    x:Class="App3.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="ContentArea">
+        <ScrollViewer>
+            <StackPanel Margin="20">
+                <Image Source="/Assets/WindowIcon.ico" Width="100" Height="100" HorizontalAlignment="Center" />
+                <TextBlock Text="Corporate Workstation Preparation App" Style="{StaticResource TitleTextBlockStyle}" HorizontalAlignment="Center" Margin="0,10,0,0" />
+                <TextBlock Text="Version: 1.0.0" HorizontalAlignment="Center" />
+
+                <TextBlock Text="Description:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="This application intended for IT Team to perform Workstation preparation after Corporate OS installed.  " TextWrapping="Wrap" />
+
+                <TextBlock Text="Purpose:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="Designed for IT, this tool simplifies the process of Workstation Preparation of DO machines at site" TextWrapping="Wrap" />
+
+                <TextBlock Text="Developed By:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="-" />
+
+                <TextBlock Text="Contact:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <HyperlinkButton Content="mahremapps@gmail.com" NavigateUri="mailto:mahremapps@gmail.com" />
+                <!--<HyperlinkButton Content="www.website.com" NavigateUri="http://www.example.com" />-->
+
+                <TextBlock Text="Copyright © 2025 - " Margin="0,20,0,0" />
+
+                <TextBlock Text="License:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="This application is provided as is, without any warranty. Please refer to the license agreement for specific terms." TextWrapping="Wrap" />
+
+                <HyperlinkButton Content="License Agreement" NavigateUri="http://www.example.com/license" />
+                <HyperlinkButton Content="Privacy Policy" NavigateUri="http://www.example.com/privacy" />
+                <HyperlinkButton Content="Terms of Service" NavigateUri="http://www.example.com/terms" />
+<!--
+                <TextBlock Text="Technologies Used:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="WinUI 3, .NET 9, Entity Framework Core, SQLite" TextWrapping="Wrap" />
+-->
+                <TextBlock Text="System Requirements:" Style="{StaticResource SubtitleTextBlockStyle}" Margin="0,20,0,5" />
+                <TextBlock Text="Windows 10 version 1903 or later, .NET 9" TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</Page>

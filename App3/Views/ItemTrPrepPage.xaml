@@ -1,0 +1,307 @@
+﻿<Page
+    x:Class="App3.Views.ItemTrPrepPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:App3.Models"
+    mc:Ignorable="d">
+
+    <Grid x:Name="jgridi">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel x:Name="MyStackPanelI" Grid.Row="0" Orientation="Vertical">
+
+            <StackPanel x:Name="ExpstackI" Margin="0,0,0,10">
+                <StackPanel.Resources>
+                    <Style TargetType="Expander">
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+
+                    </Style>
+                </StackPanel.Resources>
+                <Expander>
+                    <Expander.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Workstation details" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                        </Grid>
+                    </Expander.Header>
+                    <StackPanel Orientation="Vertical">
+
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="PCNameTextblockI" Text="{Binding SystemInfo.PCName}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="PCModelTextBlockI" Text="{Binding SystemInfo.PCModel}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="SerialNumberTextBlockI" Text="{Binding SystemInfo.SerialNumber}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="CPUTextBlockI" Text="{Binding SystemInfo.CPU}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="RAMTextBlockI" Text="{Binding SystemInfo.RAM}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="SSDTextBlockI" Text="{Binding SystemInfo.SSD}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="DomainTextBlockI" Text="{Binding SystemInfo.PCDomain}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="AssetTextBlock" Text="{x:Bind ViewModel.DynamicItem.DynamicAsset, Mode=OneWay}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+
+            <ProgressBar x:Name="ProgressBarI1" HorizontalAlignment="Stretch" Value="100"/>
+
+            <StackPanel x:Name="MyStackPanelI2" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnITReport" Content="Create Item Transfer" ToolTipService.ToolTip="Generate item tranfer doc file" Command="{x:Bind ViewModel.ITReportCommand}" IsEnabled="{x:Bind ViewModel.IsButtonEnabledITR, Mode=OneWay}" Margin="10"/>
+                <!-- <TextBlock x:Name="DateTimeLabel1" Margin="10,15,10,10" Text="{x:Bind ViewModel.CurrentDateTime, Mode=OneWay}" /> -->
+
+            </StackPanel>
+
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <Grid x:Name="MainGridI">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel x:Name="ExpanderStackI0" Padding="0,0,0,0" Grid.Row="0">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="Provisioning Details" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.FirstCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI0"  Orientation="Vertical">
+
+                                <Grid Grid.ColumnDefinitions = "Auto,*" Grid.RowDefinitions ="Auto,Auto,Auto,Auto"  VerticalAlignment="Center">
+                                    <!--then later maybe make grids to make appropriate width of textboxes-->
+                                    <TextBlock Text="Request#" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Row="0" Grid.Column="0"/>
+                                    <TextBox x:Name="RequestTextBox" PlaceholderText="123456" Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.RequestNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="From:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="ItemFromTextBox" PlaceholderText="IT Department" Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.ItemFrom, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="To:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="ItemToTextBox" Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.ItemTo, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Originator:" VerticalAlignment="Center" Grid.Row="3" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="OriginatorTextBox" Grid.Row="3" Grid.Column="1" Text="{x:Bind ViewModel.Originator, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStackI" Padding="0,0,0,0" Grid.Row="1">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="Computer Provisioning" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.SecondCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI1"  Orientation="Vertical">
+                                <Grid Grid.ColumnDefinitions = "Auto,Auto,Auto" VerticalAlignment="Center">
+                                    <!--then later maybe make grids to make appropriate width of textboxes-->
+                                    <TextBlock Text="PC Asset Tag:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Column="0"/>
+                                    <TextBox x:Name="PCAssetTagTextBox" PlaceholderText="DOHAZ-DTP-0000" Grid.Column="1" Text="{x:Bind ViewModel.PCAssetTag, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <ComboBox ItemsSource="{x:Bind ViewModel.RamTypes, Mode=OneWay}" Grid.Column="2" SelectedItem="{x:Bind ViewModel.SelectedRamType, Mode=TwoWay}"
+PlaceholderText="Select RAM Type" Margin="50,0,10,0"/>
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStackI1" Padding="0,0,0,0" Grid.Row="2">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="Monitor Provisioning" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.ThirdCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI2" Orientation="Vertical">
+                                <Grid Grid.ColumnDefinitions = "Auto,*" Grid.RowDefinitions ="Auto,Auto,Auto"  VerticalAlignment="Center">
+                                    <!--then later maybe make grids to make appropriate width of textboxes-->
+                                    <TextBlock Text="Model:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Row="0" Grid.Column="0"/>
+                                    <TextBox x:Name="MonitorModelTextBox" PlaceholderText="DELL E2020E" Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.MonitorModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Serial Number:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="MonitorSNTextBox" PlaceholderText="CN-XXXXXX-XXXXX-XXX-XXXX-XXX" Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.MonitorSN, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Asset Tag:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="MonitorAssetTagTextBox" PlaceholderText="DOHAZ-MON-XXXX"  Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.MonitorAT, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStackI2" Padding="0,0,0,0" Grid.Row="3">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="UPS Provisioning" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.ForthCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI3" Orientation="Vertical">
+                                <Grid Grid.ColumnDefinitions = "Auto,*" Grid.RowDefinitions ="Auto,Auto,Auto"  VerticalAlignment="Center">
+                                    <!--then later maybe make grids to make appropriate width of textboxes-->
+                                    <TextBlock Text="Model:" VerticalAlignment="Center" Margin="0,0,8,0" Grid.Row="0" Grid.Column="0"/>
+                                    <TextBox x:Name="UPSModelTextBox" PlaceholderText="APC BV650I-MSX" Grid.Row="0" Grid.Column="1" Text="{x:Bind ViewModel.UPSModel, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Serial Number:" VerticalAlignment="Center" Grid.Row="1" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="UPSSNTextBox" PlaceholderText="XXXXXXXXXXXXX" Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.UPSSN, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                    <TextBlock Text="Asset Tag:" VerticalAlignment="Center" Grid.Row="2" Grid.Column="0" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="UPSAssetTagTextBox" PlaceholderText="DOHAZ-UPS-XXXX"  Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.UPSAT, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+
+                    <StackPanel x:Name="ExpanderStackI3" Padding="0,0,0,0" Grid.Row="4" Margin="0,0,0,0">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="Consumables Provisioning" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.FifthCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI4" Orientation="Vertical">
+                                <StackPanel>
+                                    <Button Content="+" ToolTipService.ToolTip="Click to add new row for new consumable" Command="{Binding AddEmailCommand}" Margin="0,0,0,10"/>
+
+                                    <ItemsRepeater ItemsSource="{Binding Emails}">
+                                        <ItemsRepeater.ItemTemplate>
+                                            <DataTemplate x:DataType="models:ItemTrPrepModel">
+                                                <Grid Margin="0,0,0,8">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border BorderBrush="LightGray" BorderThickness="0.5" Grid.Column="0">
+                                                        <TextBox Text="{x:Bind EmailName, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Name/Description" Margin="7" />
+                                                    </Border>
+                                                    <Border BorderBrush="LightGray" BorderThickness="0.5" Grid.Column="1">
+                                                        <TextBox Text="{x:Bind EmailQuantity, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" PlaceholderText="Quantity/SN/etc" Margin="7" />
+                                                    </Border>
+
+                                                    <Button Grid.Column="2" Content="-" Margin="8,0,0,0"
+                            Command="{Binding RemoveEmailCommand, Mode=OneWay}"
+                            CommandParameter="{x:Bind}"
+                            VerticalAlignment="Center" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsRepeater.ItemTemplate>
+                                    </ItemsRepeater>
+                                </StackPanel>
+                    </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStackI4" Padding="0,0,0,0" Grid.Row="5" Margin="0,0,0,80">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Content="Notes/Comments" FontSize="14" FontWeight="Bold" IsChecked="{x:Bind ViewModel.SixthCheckBox, Mode=TwoWay}" Margin="0,0,5,0" Grid.Column="0"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MySTI5" Orientation="Vertical">
+                                <Grid Grid.ColumnDefinitions = "*" Grid.RowDefinitions ="*"  VerticalAlignment="Center">
+                                    <!--then later maybe make grids to make appropriate width of textboxes-->
+                                    <TextBox AutomationProperties.Name="multi-line TextBox"
+    TextWrapping="Wrap" AcceptsReturn="True" IsSpellCheckEnabled="True"
+    SelectionHighlightColor="Green" MinWidth="200" Margin="0,0,8,0" Text="{x:Bind ViewModel.NotesComment, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Reservation, return and etc notes and comments"/>
+                                </Grid>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

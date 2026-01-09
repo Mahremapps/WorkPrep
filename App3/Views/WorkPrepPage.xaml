@@ -1,0 +1,669 @@
+﻿<Page
+    x:Class="App3.Views.WorkPrepPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="jgrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!--hhhh-->
+        <VisualStateManager.VisualStateGroups>
+            <VisualStateGroup>
+                <VisualState x:Name="WideState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="600" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        
+                        
+                        
+                    </VisualState.Setters>
+                </VisualState>
+                <VisualState x:Name="NarrowState">
+                    <VisualState.StateTriggers>
+                        <AdaptiveTrigger MinWindowWidth="0" />
+                    </VisualState.StateTriggers>
+                    <VisualState.Setters>
+                        
+                        
+                        
+                    </VisualState.Setters>
+                </VisualState>
+            </VisualStateGroup>
+        </VisualStateManager.VisualStateGroups>
+        <!-- Header with title and ProgressRing -->
+
+
+        <StackPanel x:Name="MyStackPanel" Grid.Row="0" Orientation="Vertical">
+
+            <StackPanel x:Name="Expstack" Margin="0,0,0,10">
+                <StackPanel.Resources>
+                    <Style TargetType="Expander">
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                       
+                    </Style>
+                </StackPanel.Resources>
+                <Expander>
+                    <Expander.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="auto"></ColumnDefinition>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Workstation details" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                         </Grid>
+                    </Expander.Header>
+                    <StackPanel Orientation="Vertical">
+                                                                      
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="PCNameTextblock" Text="{Binding SystemInfo.PCName}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="PCModelTextBlock" Text="{Binding SystemInfo.PCModel}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="SerialNumberTextBlock" Text="{Binding SystemInfo.SerialNumber}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="CPUTextBlock" Text="{Binding SystemInfo.CPU}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="RAMTextBlock" Text="{Binding SystemInfo.RAM}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="SSDTextBlock" Text="{Binding SystemInfo.SSD}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="DomainTextBlock" Text="{Binding SystemInfo.PCDomain}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap" />
+                        </Border>
+                        <Border BorderBrush="Gray" BorderThickness="1" CornerRadius="3" Padding="2" Margin="5,5">
+                            <TextBlock x:Name="AssetTextBlock" Text="{x:Bind ViewModel.DynamicItem.DynamicAsset, Mode=OneWay}" FontSize="10" FontWeight="Bold" TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+            </StackPanel>
+
+            <ProgressBar x:Name="ProgressBar1" HorizontalAlignment="Stretch" Value="{x:Bind ViewModel.TaskProgress, Mode=OneWay}"/>
+            
+            <StackPanel x:Name="MyStackPanel2" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnReport" Content="Create Report" ToolTipService.ToolTip="Generate report about tasks status" Command="{x:Bind ViewModel.ReportCommand}" IsEnabled="{x:Bind ViewModel.IsButtonEnabledR, Mode=OneWay}" Margin="10"/>
+                <!-- <TextBlock x:Name="DateTimeLabel1" Margin="10,15,10,10" Text="{x:Bind ViewModel.CurrentDateTime, Mode=OneWay}" /> -->
+
+            </StackPanel>
+     
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <Grid x:Name="MainGrid">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                        <RowDefinition Height="auto"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <!-- -->
+                    <StackPanel x:Name="ExpanderStack00" Padding="59,25,50,0" Grid.Row="0">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander x:Name="Expander00" IsExpanded="{x:Bind ViewModel.Expander00, Mode=OneWay}">
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[0].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[0].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[0].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Add Asset Tag in BIOS" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnAddAsset" Content="Add" Command="{x:Bind ViewModel.AddAssetCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[0].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST00" Orientation="Vertical">
+                                <TextBlock Text="Enter Asset Tag:" Margin="0,0,0,5" />
+                                <TextBox x:Name="AssetTagTextBox" Text="{x:Bind ViewModel.Assettag, Mode=TwoWay}"  PlaceholderText="e.g., DOHAZ-DTP-12345" Margin="0,0,0,10"/>
+
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+This task checks whether Asset Tag is set or not, in case Asset Tag can be added.<LineBreak/>
+Note: Please make sure you type correct Asset Tag.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST00" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="AddAssetTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[0].Output, Mode=OneWay}" />
+                                <Button x:Name="btnResetAsset" Content="Reset" Command="{x:Bind ViewModel.ResetAssetCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[0].IsResetEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80"/>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                    
+                    <StackPanel x:Name="ExpanderStack0" Padding="59,3,50,0" Grid.Row="1">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[1].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[1].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[1].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Enable Wake On LAN" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnEnableWOL" Content="Enable" Command="{x:Bind ViewModel.EnableWolCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[1].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST0"  Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                This task checks whether Wake On LAN is enabled or not, in case Wake On LAN is being enabled<LineBreak/>
+                Note: Reboot can be required for changes to take effect.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST0" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="WolStatusTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[1].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                    <!--end of first-->
+                    <StackPanel x:Name="ExpanderStack" Padding="59,3,50,0" Grid.Row="2">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[2].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[2].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[2].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="TPM status check" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnTPMstatuscheck" Content="Check" Command="{x:Bind ViewModel.CheckTpmCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[2].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST1"  Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                                    This task checks whether Trusted Platform Module (TPM) is enabled or not <LineBreak/>
+                                    Note: In case of failure, reboot and enable TPM in BIOS and try once again.
+                                    <!--Further need to check how we enabled tpm remotely via cmd , recently just check status-->
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST1" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="TpmStatusTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[2].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack1" Padding="59,3,50,0" Grid.Row="3">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[3].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[3].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[3].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Boot mode check" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}"  Grid.Column="1"/>
+                                    <Button x:Name="btnBIOSModeCheck" Content="Check" Command="{x:Bind ViewModel.CheckBIOSCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[3].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST2" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                                    Checks whether boot mode is UEFI or Legacy <LineBreak/>
+                                    Note: If legacy mode, change to UEFI mode in BIOS.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST2" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="BiosModeTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[3].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack2" Padding="59,3,50,0" Grid.Row="4">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[4].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[4].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[4].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Sleep and Deep Sleep Configuration" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnSleepSettingCheck" Content="Check" Command="{x:Bind ViewModel.CheckSleepCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[4].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST3" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                                    Checks Sleep Setting, whether Hibernate is enabled or not. <LineBreak/>
+                                    Note: Hibernate mode should be disabled.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST3" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="SleepSettingTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[4].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack3" Padding="59,3,50,0" Grid.Row="5">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[5].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[5].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[5].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Delete local administrator account '00000010'" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnDeleteAdmin" Content="Delete" Command="{x:Bind ViewModel.DeleteAdminCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[5].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST4" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                                    Deletes local 00000010 administrator account <LineBreak/>
+                                    Note: Local 00000010 account is not used in Hazar
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST4" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="DeleteAdminTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[5].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                    
+                    <StackPanel x:Name="ExpanderStack4" Padding="59,3,50,0" Grid.Row="6">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[6].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[6].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[6].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Add technicians to 'Administrators' and 'Remote Desktop Users' groups" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnAddTech" Content="Add" Command="{x:Bind ViewModel.AddTechCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[6].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST5" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Add the technician accounts to the 'Administrators' and 'Remote Desktop Users' <LineBreak/>
+                Note: Hazar IT Team should be added to groups.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST5" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="AddTechTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[6].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack5" Padding="59,3,50,0" Grid.Row="7">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander x:Name="Expander5" IsExpanded="{x:Bind ViewModel.Expander5, Mode=OneWay}">
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[7].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[7].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[7].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Add End-User(s) to 'Remote Desktop Users' and (if laptop) 'Network Configuration Operators' groups" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnAddUser" Content="Add" Command="{x:Bind ViewModel.AddUserCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[7].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST6" Orientation="Vertical">
+                                <TextBlock Text="Enter End-User Username(s):" Margin="0,0,0,5" />
+                                <TextBox x:Name="UsernamesTextBox" Text="{x:Bind ViewModel.Usernames, Mode=TwoWay}"  PlaceholderText="e.g., usernameA, usernameB" Margin="0,0,0,10"/>
+                                
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Add End-user accounts to have remote access and configure network configurations. <LineBreak/>
+                Note: Access to network configurations will be done on laptop machines only!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST6" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="AddUserTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[7].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack6" Padding="59,3,50,0" Grid.Row="8">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[8].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[8].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[8].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Untick IPv6" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnUntickIPv6" Content="Untick" Command="{x:Bind ViewModel.UntickIPv6Command}" IsEnabled="{x:Bind ViewModel.TaskItems[8].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST7" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                IPv6 is being unticked from Network Settings. <LineBreak/>           
+                Note: IPv6 will be unticked from all network adapters!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST7" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="UntickIPv6TextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[8].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack7" Padding="59,3,50,0" Grid.Row="9">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[9].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[9].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[9].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Set correct Timezone, Region and Language" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnSetTRL" Content="Set" Command="{x:Bind ViewModel.SetTRLCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[9].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST8" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Checks and sets correct Timezone, Region and Language <LineBreak/>
+                Note: Make sure that TKM Timezone is set!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST8" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="SetTRLTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[9].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack8" Padding="59,3,50,0" Grid.Row="10">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander x:Name="Expander8" IsExpanded="{x:Bind ViewModel.Expander8, Mode=OneWay}">
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[10].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[10].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[10].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Install Endpoint Central Agent" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnInstallEC" Content="Install" Command="{x:Bind ViewModel.InstallECCommand}" CommandParameter="{x:Bind MyPasswordBox}" IsEnabled="{x:Bind ViewModel.TaskItems[10].IsEnabled, Mode=OneWay}"  HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST9" Orientation="Vertical">
+                                <TextBlock Text="Select EC Agent App to Install:" Margin="0,0,0,5" />
+                                <ComboBox ItemsSource="{x:Bind ViewModel.MsiAppNames, Mode=OneWay}"
+                  SelectedItem="{x:Bind ViewModel.SelectedAppName, Mode=TwoWay}"
+                  PlaceholderText="Select Endpoint Central Agent" Margin="0,0,0,10"/>
+                                <!---->
+                                <TextBox x:Name="UsernameTextBox" Header="Username:" Text="{x:Bind ViewModel.Username, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                                <PasswordBox x:Name="MyPasswordBox" Header="Password:" Margin="0,0,0,5"/>
+                                <!---->
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Installs Endpoint Central Agent related to machine location site. <LineBreak/>
+                Note: Please choose appropriate EC Agent for machine location site!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST9" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="InstallECTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[10].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack9" Padding="59,3,50,0" Grid.Row="11">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander x:Name="Expander9" IsExpanded="{x:Bind ViewModel.Expander9, Mode=OneWay}">
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[11].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[11].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[11].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Create task to move machine to correct OU" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnCorrectOU" Content="Create" Command="{x:Bind ViewModel.CorrectOUCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[11].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST10" Orientation="Vertical">
+                                <!--working on dropdown and request # textfield-->
+                                <TextBlock x:Name="TextforOU"  Text="Select Helpdesk Technician:" Margin="0,0,0,5" />
+                                <ComboBox ItemsSource="{x:Bind ViewModel.OUTechNames, Mode=OneWay}"
+SelectedItem="{x:Bind ViewModel.SelectedTechName, Mode=TwoWay}"
+PlaceholderText="Select Helpdesk Technician" Margin="0,0,0,10"/>
+                                <!---->
+                                <TextBox x:Name="RequestTextBox" Header="Enter Request#:" HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=TextforOU}" PlaceholderText="123456" Text="{x:Bind ViewModel.RequestNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <!---->
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Task is being created in IT Servicedesk and assigned to IT Helpdesk. <LineBreak/>
+                Note: Please type correct request number and choose on duty technician!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST10" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="CorrectOUTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[11].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack10" Padding="59,3,50,0" Grid.Row="12">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander x:Name="Expander10" IsExpanded="{x:Bind ViewModel.Expander10, Mode=OneWay}">
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[12].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[12].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[12].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Create task to bring machine in the EC" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnCorrectEC" Content="Create" Command="{x:Bind ViewModel.CorrectECCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[12].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST11" Orientation="Vertical">
+                                <!--working on dropdown and request # textfield-->
+                                <TextBlock x:Name="TextforEC"  Text="Select Systems Engineer:" Margin="0,0,0,5" />
+                                <ComboBox ItemsSource="{x:Bind ViewModel.ECEngNames, Mode=OneWay}"
+SelectedItem="{x:Bind ViewModel.SelectedEngName, Mode=TwoWay}"
+PlaceholderText="Select Systems Engineer" Margin="0,0,0,10"/>
+                                <!---->
+                                <TextBlock x:Name="TextforEC1"  Text="Select EC Server location:" Margin="0,0,0,5" />
+                                <ComboBox ItemsSource="{x:Bind ViewModel.ECLocNames, Mode=OneWay}"
+SelectedItem="{x:Bind ViewModel.SelectedECLocName, Mode=TwoWay}"
+PlaceholderText="Select EC Server location" Margin="0,0,0,10"/>
+                                <TextBox x:Name="Request1TextBox" Header="Enter Request#:" HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=TextforEC}" PlaceholderText="123456" Text="{x:Bind ViewModel.RequestNumber1, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+
+                                <!---->
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Task is being created in IT Servicedesk and assigned to Systems Team. <LineBreak/>
+                Note: Please type correct request number and choose on duty technician!
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST11" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="CorrectECTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[12].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                    <StackPanel x:Name="ExpanderStack12" Padding="59,3,50,0" Grid.Row="13" Margin="0,0,0,80">
+                        <StackPanel.Resources>
+                            <Style TargetType="Expander">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            </Style>
+                        </StackPanel.Resources>
+                        <Expander>
+                            <Expander.Header>
+                                <Grid Height="68px">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                        <ColumnDefinition Width="*"></ColumnDefinition>
+                                        <ColumnDefinition Width="auto"></ColumnDefinition>
+                                    </Grid.ColumnDefinitions>
+                                    <FontIcon Glyph="{x:Bind ViewModel.TaskItems[13].Icon, Mode=OneWay}" Foreground="{x:Bind ViewModel.TaskItems[13].IconColor, Mode=OneWay}" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <ProgressRing IsActive="{x:Bind ViewModel.TaskItems[13].IsInProgress, Mode=OneWay}" Width="32" Grid.Column="0" Margin="0,0,5,0"/>
+                                    <TextBlock Text="Check Agent Apps" VerticalAlignment="Center" Style="{StaticResource BodyTextBlockStyle}" Grid.Column="1"/>
+                                    <Button x:Name="btnCheckApps" Content="Check" Command="{x:Bind ViewModel.CheckAppsCommand}" IsEnabled="{x:Bind ViewModel.TaskItems[13].IsEnabled, Mode=OneWay}" HorizontalAlignment="Right" FontSize="14px" Width="80" Grid.Column="2"/>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel x:Name="MyST12" Orientation="Vertical">
+                                <TextBlock TextWrapping="WrapWholeWords" Style="{StaticResource BodyTextBlockStyle}">
+                Check whether Systems Agent Apps have been installed. <LineBreak/>
+FortiClient, ForcePoint, FortiNAC, SentinelOne <LineBreak/>
+Note: If some of Agents missing, please restart machine and recheck after a while.
+                                </TextBlock>
+                                <Line Stroke="SteelBlue" X1="0" Y1="0" Y2="0" StrokeThickness="3" Margin="2">
+                                    <Line.X2>
+                                        <Binding Path="ActualWidth" ElementName="MyST12" />
+                                    </Line.X2>
+                                </Line>
+                                <TextBlock x:Name="CheckAppsTextBlock" FontWeight="Bold" Text="{x:Bind ViewModel.TaskItems[13].Output, Mode=OneWay}" />
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>
