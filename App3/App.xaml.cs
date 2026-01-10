@@ -3,7 +3,7 @@ using App3.Contracts.Services;
 using App3.Core.Contracts.Services;
 using App3.Core.Services;
 using App3.Models;
-using App3.Notifications;
+//using App3.Notifications;
 using App3.Helpers;
 using App3.Services;
 using App3.ViewModels;
@@ -54,10 +54,10 @@ public partial class App : Application
                 services.AddTransient<ActivationHandler<LaunchActivatedEventArgs>, DefaultActivationHandler>();
 
                 // Other Activation Handlers
-                services.AddTransient<IActivationHandler, AppNotificationActivationHandler>();
+                //services.AddTransient<IActivationHandler, AppNotificationActivationHandler>();
 
                 // Services
-                services.AddSingleton<IAppNotificationService, AppNotificationService>();
+                //services.AddSingleton<IAppNotificationService, AppNotificationService>();
                 services.AddSingleton<ICctkInstallService, CctkInstallService>();
                 services.AddSingleton<IElevationService, ElevationService>();
                 services.AddSingleton<ILocalSettingsService, LocalSettingsService>();
@@ -102,7 +102,7 @@ public partial class App : Application
             }).
             Build();
 
-        GetService<IAppNotificationService>().Initialize();
+        //GetService<IAppNotificationService>().Initialize();
         PreventDebugging();
         PreventMemoryInjection();
         UnhandledException += App_UnhandledException;
@@ -147,8 +147,7 @@ public partial class App : Application
     {
         base.OnLaunched(args);
 
-        GetService<IAppNotificationService>().Show(string.Format("AppNotificationSamplePayload".GetLocalized(), AppContext.BaseDirectory));
-
+        //GetService<IAppNotificationService>().Show(string.Format("AppNotificationSamplePayload".GetLocalized(), AppContext.BaseDirectory));
         await GetService<IActivationService>().ActivateAsync(args);
     }
 }
